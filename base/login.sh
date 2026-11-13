@@ -30,3 +30,4 @@ cf login        # cloudflare.com
 stripe login    # stripe.com
 railway login   # railway.com
 codex login     # chatgpt.com
+claude auth login # claude.ai

@@ -50,6 +50,7 @@ rm -f "$cua_installer"
 npm install --global --no-fund @openai/codex
 npm uninstall --global agent-browser
 npm install --global --no-fund @playwright/cli
+npm install --global --no-fund @anthropic-ai/claude-code
 npm install --global --no-fund @pnp/cli-microsoft365
 npm install --global --no-fund --allow-scripts=@stripe/cli @stripe/cli
 npm install --global --no-fund --allow-scripts=@railway/cli @railway/cli
