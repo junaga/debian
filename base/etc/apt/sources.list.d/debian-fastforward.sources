@@ -1,0 +1,6 @@
+Types: deb
+URIs: https://deb.fastforward.debian.net/debian-fastforward
+Suites: trixie-fastforward trixie-fastforward-security trixie-fastforward-updates trixie-fastforward-backports
+Components: main contrib non-free non-free-firmware
+PDiffs: no
+Signed-By: /etc/apt/keyrings/debian-fastforward.gpg
