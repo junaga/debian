@@ -75,6 +75,8 @@ Our [`/etc/environment`](../base/etc/environment) defaults to `/usr/local`.
 - The [FHS](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch04s09.html) reserves it.
 - Our [web server](../base/etc/apache2/apache2.conf) serves it at `http://localhost/`.
 
+Serve pages, demos, dashboards, and documents from their own directories on the existing `/usr/local` web server. Use only relative paths for their links, assets, and data requests. Standalone web apps and games run through their own servers and define their own routes.
+
 ## DDD 13: Use systemd-boot on UEFI hosts
 
 Use Debian's `systemd-boot` package instead of GRUB. Each installation publishes
