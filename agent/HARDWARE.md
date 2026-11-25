@@ -121,3 +121,31 @@ CPU_VENDOR_HQ_COUNTRY="US"
 GPU="Intel Iris Xe Graphics"
 GPU_RAM="shared" # shared | N GiB
 ```
+
+## Reconnect this host’s Nothing Headphone (1)
+
+Run as the desktop user. If stereo output is missing, clear the local connection
+and request A2DP while scanning. Look up the address from the current pairing.
+
+```bash
+(
+set -eu
+address=$(bluetoothctl devices Paired | sed -n 's/^Device \([^ ]*\) Nothing Headphone (1)$/\1/p')
+test -n "$address"
+sink() { pactl list short sinks | awk -v prefix="bluez_output.${address//:/_}." 'index($2, prefix) == 1 {print $2; exit}'; }
+if [ -z "$(sink)" ]; then
+    bluetoothctl --timeout 4 disconnect "$address" || true
+    bluetoothctl --timeout 20 scan bredr >/dev/null &
+    scan=$!
+    trap 'kill "$scan" 2>/dev/null || true' EXIT
+    sleep 1
+    bluetoothctl --timeout 15 connect "$address" a2dp-sink || true
+    for i in {1..20}; do [ -n "$(sink)" ] && break; sleep 0.25; done
+fi
+output=$(sink)
+test -n "$output"
+pactl set-default-sink "$output"
+while read -r stream _; do pactl move-sink-input "$stream" "$output" || true; done < <(pactl list short sink-inputs)
+pactl get-default-sink
+)
+```
