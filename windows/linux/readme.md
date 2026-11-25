@@ -4,13 +4,11 @@ The **Windows Subsystem for Linux version 2** `wsl.exe` is a virtual machine tha
 
 - an [x86-64](https://en.wikipedia.org/wiki/X86-64) CPU from 2010 or later (with [x86 virtualization](https://en.wikipedia.org/wiki/X86_virtualization))
 - Windows 10, Windows 11, or later
-- installed Windows Updates `ms-settings:windowsupdate`
+- installed Windows updates
 
 ### Debug
 
 _You need to move your project files **inside Linux**, else Linux software will run slowly; because every file operation has to travel between two systems running at the same time._
-
-![Move programming files from Windows into WSL Linux](./.screenshots/warning.png)
 
 _Enabling x86 virtualization for Windows 10 can cause performance issues in Unreal Engine 5 based video games. (discord.com @niklavs said this)_
 
@@ -39,12 +37,12 @@ REM > Virtualization-based security: Status: Running Base Virtualization Support
 
 ## 2. Enable WSL
 
-1. **Windows Settings** > **System > Optional features** `ms-settings:optionalfeatures`
-2. Click **More Windows features** `optionalfeatures`
-3. Check **Virtual Machine Platform** and **Windows Subsystem for Linux**
-4. Click OK and reboot
+From an elevated shell, enable the Windows features and restart before installing Debian.
 
-![Enable Windows Optional features](./.screenshots/optional-features.png)
+```cmd
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+```
 
 ### Debug
 
@@ -60,10 +58,6 @@ _Very rarely it can happen that a Windows update disables a Windows feature, the
 
 
 ## 3. Install Linux
-
-Welcome to the [Terminal](https://www.youtube.com/watch?v=8gw0rXPMMPE);
-
-![open-the-terminal](./.screenshots/open-terminal.png)
 
 Install Linux.
 
@@ -102,12 +96,6 @@ ls -a $(wslpath 'C:\Users\')
 # Linux software runs on Windows files
 paplay /mnt/c/$USER/Downloads/meow.mp3
 
-# Linux roots are mounted back into Windows
-explorer.exe '\\wsl.localhost\'
-explorer.exe $(wslpath -w $HOME)
-
-# Windows apps run with Linux files!
-explorer.exe .
 echo $PATH # > /mnt/c/**
 
 # Linux<>Windows glue and drivers
