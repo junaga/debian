@@ -60,3 +60,9 @@ and tasks: state, progress, blockers, decisions, and uncertainty. Keep it synchr
 whenever that understanding changes so the instructor can see the current situation
 without asking for a report. Use concise, structured entries and one second-precision
 timestamp at the top.
+
+## Container build caches
+
+Reuse existing build outputs across containers. For builds, mount a shared cache
+for compatible toolchains and targets. When a job needs a clean build, give it
+a temporary cache and remove it when the job finishes, including on failure.
