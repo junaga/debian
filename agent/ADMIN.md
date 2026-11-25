@@ -7,6 +7,17 @@ scripts needed to reproduce this Debian system. `$REPO` defaults to
 Record every persistent system change in `$REPO`. Obtain explicit instructor
 approval for every `$REPO` change.
 
+### Localhost branch
+
+Keep small, situational fixes on `localhost`. Before changing this host, review
+the stack with `git diff linux...localhost`. Commit the fix on `localhost`,
+then return to `linux`. Use a separate worktree if the shared checkout is busy.
+
+When several patches address the same underlying problem, consolidate them into
+a single lasting change on `linux`, or on `desktop` for desktop-specific work.
+Once the replacement is verified on the host, drop the superseded patches and
+rebase the remaining stack onto `linux`.
+
 ### Design principles
 
 - Express instructions as reusable principles and abstractions that apply across projects and operations.
