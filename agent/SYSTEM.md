@@ -8,6 +8,9 @@ DATE="2026-10-23"
 Debian 13 is the system base. We opt out where better practices exist.
 This document records those deviations.
 
+Prefer Debian and upstream defaults. Write reusable instructions. Enable
+persistent diagnostic logging for each component.
+
 ## DDD 0: Default Context
 
 - RFC 2119: [#1](https://www.rfc-editor.org/rfc/rfc2119.html#section-1) - Required, [#3](https://www.rfc-editor.org/rfc/rfc2119.html#section-3) - Recommended, [#5](https://www.rfc-editor.org/rfc/rfc2119.html#section-5) - Optional.
