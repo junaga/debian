@@ -1,32 +1,28 @@
 ## `SSR` - System Source Repository
 
-Use `$REPO` as the source for the configuration, package lists, and setup
-scripts needed to reproduce this Debian system. `$REPO` defaults to
-`/usr/local/src` in [`base/etc/environment`](../base/etc/environment).
+Store shared system defaults and host configuration in `$REPO`.
+Keep each directory’s settings with it.
 
-Record every persistent system change in `$REPO`. Obtain explicit instructor
-approval for every `$REPO` change.
+| System   | Branch    | Commit rule         | Responsibility       |
+| -------- | --------- | ------------------- | -------------------- |
+| Abstract | `unix`    | Researcher confirms | Unix and BSD history |
+| Server   | `linux`   | Instructor designs  | System architecture  |
+| Desktop  | `windows` | Instructor approves | Desktop defaults     |
+| Instance | `local`   | Agent records       | Fixes and patches    |
 
-### Localhost branch
+Keep the live checkout at `$REPO` on `local`. Use separate worktrees to work
+on shared branches.
 
-Keep small, situational fixes on `localhost`. Before changing this host, review
-the stack with `git diff linux...localhost`. Commit the fix on `localhost`,
-then return to `linux`. Use a separate worktree if the shared checkout is busy.
+Commit host fixes to `local`, based on the shared branch for this host.
+Drop failed or obsolete patches from `local` and undo their unwanted effects
+on the host.
 
-When several patches address the same underlying problem, consolidate them into
-a single lasting change on `linux`, or on `desktop` for desktop-specific work.
-Once the replacement is verified on the host, drop the superseded patches and
-rebase the remaining stack onto `linux`.
+Keep `local` unpublished and rebase it when its base advances.
+To adopt a fix as a shared default, follow the destination branch’s commit rule.
 
-### Design principles
-
-- Express instructions as reusable principles and abstractions that apply across projects and operations.
-- Prefer small changes to Debian's defaults.
-- Follow each tool's documented setup recommendations and defaults.
-- Judge configuration effort. Let Debian handle the underlying implementation.
-- Enable persistent diagnostic logging for every component.
-- Check what the package manager pulls in. Document only packages that need to
-  be selected explicitly.
+When committing a fix, explain in the commit message what happened in practice,
+including the setup or operation, the blocker or failure encountered, and why
+it prompted the change.
 
 ## `DHC` - Desktop Health Check
 
@@ -93,8 +89,8 @@ Research and propose useful packages; prefer APT for system packages and `uv`
 over `pip`, `venv`, and `pipx` for Python projects and tools.
 Prefer `btrfs` over `ext4` and `podman` over `docker`.
 
-[Installed APT packages](../base/packages) and
-[additional APT repositories](../base/etc/apt/sources.list) are recorded in `base/`.
+List only explicitly selected packages in [base/packages](../base/packages).
+Record additional APT repositories in [base/etc/apt/sources.list](../base/etc/apt/sources.list).
 
 ## `BDL` - Backup Directory Layout
 

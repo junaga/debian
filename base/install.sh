@@ -48,6 +48,7 @@ sh "$cua_installer" --cli-only --prefix /usr --no-onboarding --yes
 rm -f "$cua_installer"
 
 npm install --global --no-fund @openai/codex
+npm install --global --prefix /usr --no-fund --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code
 npm uninstall --global agent-browser
 npm install --global --no-fund @playwright/cli
 npm install --global --no-fund @pnp/cli-microsoft365

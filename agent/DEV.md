@@ -22,8 +22,8 @@ sub-agents perform the work.
 
 ### Branches
 
-Name new branches `<model>-YYYY-MM-DD`, using the model name and ISO date
-when the branch is created; for example, `gpt-6.1-sol-2026-11-11`.
+Name new project implementation branches `$MODEL`, using the model name and
+creation date in ISO format (for example, `gpt-6.1-sol-2026-11-11`).
 
 ### Visual Design
 

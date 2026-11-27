@@ -8,6 +8,10 @@ DATE="2026-10-23"
 Debian 13 is the system base. We opt out where better practices exist.
 This document records those deviations.
 
+Prefer Debian and upstream defaults. Write reusable instructions. Enable
+persistent diagnostic logging for each component.
+Let Codex choose its default model and reasoning effort.
+
 ## DDD 0: Default Context
 
 - RFC 2119: [#1](https://www.rfc-editor.org/rfc/rfc2119.html#section-1) - Required, [#3](https://www.rfc-editor.org/rfc/rfc2119.html#section-3) - Recommended, [#5](https://www.rfc-editor.org/rfc/rfc2119.html#section-5) - Optional.
@@ -71,6 +75,8 @@ Our [`/etc/environment`](../base/etc/environment) defaults to `/usr/local`.
 - `/usr/local/bin` is already on `PATH`.
 - The [FHS](https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch04s09.html) reserves it.
 - Our [web server](../base/etc/apache2/apache2.conf) serves it at `http://localhost/`.
+
+Serve pages, demos, dashboards, and documents from their own directories on the existing `/usr/local` web server. Use only relative paths for their links, assets, and data requests. Standalone web apps and games run through their own servers and define their own routes.
 
 ## DDD 13: Use systemd-boot on UEFI hosts
 
