@@ -10,6 +10,9 @@ Keep each directory’s settings with it.
 | Desktop  | `windows` | Instructor approves | Desktop defaults     |
 | Instance | `local`   | Agent records       | Fixes and patches    |
 
+Keep the live checkout at `$REPO` on `local`. Use separate worktrees to work
+on shared branches.
+
 Commit host fixes to `local`, based on the shared branch for this host.
 Drop failed or obsolete patches from `local` and undo their unwanted effects
 on the host.
