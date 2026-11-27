@@ -25,6 +25,13 @@ sub-agents perform the work.
 Name new branches `<model>-YYYY-MM-DD`, using the model name and ISO date
 when the branch is created; for example, `gpt-6.1-sol-2026-11-11`.
 
+### Visual Design
+
+Use Claude to design webpages and other visual deliverables. Give Claude the
+finished content and state what the user needs. Claude chooses how to present
+the content, including layout, visual style, and interaction. Review the result
+against the user's goal.
+
 ## `RWL` - Recommended Workspace Layout
 
 The `WORK` variable is defined in [DDD 12](SYSTEM.md#ddd-12-the-work-environment-variable).
