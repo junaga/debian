@@ -10,6 +10,7 @@ This document records those deviations.
 
 Prefer Debian and upstream defaults. Write reusable instructions. Enable
 persistent diagnostic logging for each component.
+Let Codex choose its default model and reasoning effort.
 
 ## DDD 0: Default Context
 
