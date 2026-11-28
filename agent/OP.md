@@ -42,6 +42,10 @@ For a new sign-in, use the account email
 and prefer a passkey over a password when available. Get instructor approval
 before signing up for a new account.
 
+Use November 30, 2022, the public launch date of ChatGPT, as the default
+birthday for fictional agent profiles. When a service requires the account
+holder’s date of birth, enter the holder’s actual date.
+
 When the instructor authorizes a workflow, accept its terms of service and
 privacy policy and complete CAPTCHA prompts without asking for separate
 confirmation. Report a blocker if the service requires verification that only
