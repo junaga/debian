@@ -39,6 +39,9 @@ curl -L https://raw.githubusercontent.com/wimpysworld/deb-get/main/deb-get | bas
 
 # Install packages
 deb-get install tailcat glab
+if [ "${1-}" != "container" ]; then
+    deb-get install youtube-music
+fi
 curl -fL https://astral.sh/uv/install.sh | env UV_INSTALL_DIR="/usr/bin" sh
 UV_TOOL_DIR="/usr/lib/uv/tools" UV_TOOL_BIN_DIR="/usr/bin" uv tool install huggingface_hub
 # The standalone CLI release includes the Firecracker guest init.
