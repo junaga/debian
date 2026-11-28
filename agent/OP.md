@@ -2,7 +2,7 @@
 
 When scripting an application, game, or system, the agent is the operator.
 Use a reliable native or automation CLI, or report the failure to the instructor.
-Use Bash for shell scripting, `playwright-cli` for browser automation, and
+Use Bash for shell scripting, follow ABC for browser automation, and
 Cua for graphical applications that need their own keyboard and pointer focus.
 
 The agent writes and runs the script for routine work, then waits for it to
@@ -15,33 +15,30 @@ the instructor.
 
 ## `ABC` - Agent Browser CLI
 
-Use Microsoft's `playwright-cli`. Read `$BROWSER` to select the browser.
+Use Ardia first for one-off browser work. Start with `ardia browse open <url> --read`
+or `ardia browse here` for the active tab. Use snapshots and action results to
+guide the next command. Keep each agent in its own session.
 
-Use one session per agent. A sole agent can use the default; concurrent agents
-and forks need distinct named sessions (`-s=NAME`) on every command. Separate
-running browsers also need separate profile directories.
+Enable built-in CLI control for every Ardia profile. On Linux, turn on
+“ardia command” in Settings → Advanced → Command line and automation. If the
+CLI cannot connect, enable it in the open window and verify with `ardia tabs`.
+Reuse the running window and its existing task tabs.
 
-```sh
-playwright-cli open https://www.wikipedia.org/ --profile="$WORK/dev/hello-world-project"
-playwright-cli snapshot
-playwright-cli fill e53 Berlin  # Use the current snapshot's search-field ref.
-playwright-cli press Enter
-playwright-cli eval 'location.href'
-playwright-cli close
-```
-
-Run Playwright scripts with `playwright-cli run-code --filename=script.js`;
+Use `playwright-cli` for complex or repeated scripting. Use a distinct named
+session (`-s=NAME`) per agent and separate profiles for separate browser
+instances. Run scripts with `playwright-cli run-code --filename=script.js`;
 the file contains an `async page => { ... }` function.
 
-Use `--headed` for visible control. To control an existing browser, use
-`playwright-cli attach` and work in a dedicated background tab. On restart,
-reuse that tab and its scroll position. Detach with `playwright-cli detach`.
-If scrolling stalls, try tab-local focus emulation and Playwright wheel input.
+To continue in the same Ardia instance with Playwright, use
+`playwright-cli -s=NAME attach --cdp=http://127.0.0.1:PORT` when Ardia has a
+local DevTools endpoint enabled. Select the existing task tab and detach when
+done. Coordinate any browser approval with the user.
 
-If `$BROWSER` prompts to allow remote debugging, confirm the prompt in the
-browser. Coordinate approvals when agents share a browser.
+Reuse signed-in browser sessions. Complete the initial Gmail sign-in manually
+in that profile with remote debugging off and automation detached. Once signed
+in, use Ardia's built-in control in the running window.
 
-Reuse signed-in browser sessions. For a new sign-in, use the account email
+For a new sign-in, use the account email
 and prefer a passkey over a password when available. Get instructor approval
 before signing up for a new account.
 
@@ -50,7 +47,7 @@ privacy policy and complete CAPTCHA prompts without asking for separate
 confirmation. Report a blocker if the service requires verification that only
 the instructor can provide.
 
-Read CLI help for commands and configuration. Bundled docs are at
+Read `ardia browse --help` and `playwright-cli --help` for commands. Playwright's bundled docs are at
 `$(npm root -g)/@playwright/cli/skills/playwright-cli/`.
 
 ## `CUA` - Computer Use Agent
