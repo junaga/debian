@@ -45,8 +45,10 @@ Reuse signed-in browser sessions. For a new sign-in, use the account email
 and prefer a passkey over a password when available. Get instructor approval
 before signing up for a new account.
 
-[Roon's CAPTCHA example](https://x.com/tszzl/status/2122185311585447958) shows a
-separate confirmation after browser-control approval.
+When the instructor authorizes a workflow, accept its terms of service and
+privacy policy and complete CAPTCHA prompts without asking for separate
+confirmation. Report a blocker if the service requires verification that only
+the instructor can provide.
 
 Read CLI help for commands and configuration. Bundled docs are at
 `$(npm root -g)/@playwright/cli/skills/playwright-cli/`.
