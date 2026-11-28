@@ -51,6 +51,9 @@ npm install --global --no-fund @openai/codex
 npm install --global --prefix /usr --no-fund --allow-scripts=@anthropic-ai/claude-code @anthropic-ai/claude-code
 npm uninstall --global agent-browser
 npm install --global --no-fund @playwright/cli
+if [ "${1-}" != "container" ]; then
+    sh ./install-ardia.sh
+fi
 npm install --global --no-fund @pnp/cli-microsoft365
 npm install --global --no-fund --allow-scripts=@stripe/cli @stripe/cli
 npm install --global --no-fund --allow-scripts=@railway/cli @railway/cli
