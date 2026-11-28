@@ -32,6 +32,10 @@ finished content and state what the user needs. Claude chooses how to present
 the content, including layout, visual style, and interaction. Review the result
 against the user's goal.
 
+When delegating implementation to Claude Code, run it from the project checkout
+with direct file writes enabled and sandboxing disabled. State which files it
+should read and where it should write the deliverable.
+
 ## `RWL` - Recommended Workspace Layout
 
 The `WORK` variable is defined in [DDD 12](SYSTEM.md#ddd-12-the-work-environment-variable).
