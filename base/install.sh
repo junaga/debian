@@ -56,6 +56,7 @@ npm uninstall --global agent-browser
 npm install --global --no-fund @playwright/cli
 if [ "${1-}" != "container" ]; then
     sh ./install-ardia.sh
+    sh ./install-cua-spaces.sh
 fi
 npm install --global --no-fund @pnp/cli-microsoft365
 npm install --global --no-fund --allow-scripts=@stripe/cli @stripe/cli

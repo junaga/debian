@@ -85,6 +85,9 @@ cua sb ls
 cua sb view "$SPACE_ID"
 ```
 
+For signed-in session transfers, use the packaged Cua Spaces CLI at
+`/opt/Cua Spaces/resources/native/cua`. Its installed daemon provides Keyvault.
+
 Use `cua --help` or `cua sb --help` for built-in command help.
 [Cua CLI reference](https://cua.ai/docs/cua-cli/reference/cli)
 
