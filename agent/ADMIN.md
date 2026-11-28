@@ -20,6 +20,10 @@ on the host.
 Keep `local` unpublished and rebase it when its base advances.
 To adopt a fix as a shared default, follow the destination branch’s commit rule.
 
+When committing a fix, explain in the commit message what happened in practice,
+including the setup or operation, the blocker or failure encountered, and why
+it prompted the change.
+
 ## `DHC` - Desktop Health Check
 
 At desktop login, run one read-only check for failed system or user services,
