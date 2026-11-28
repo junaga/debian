@@ -8,14 +8,13 @@ import time
 
 MIB = 1024**2
 STEP = 128 * MIB
-FALLBACK = 3 * 1024 * MIB
 
 
 def target(total, available, worker_anon):
     # MemAvailable already includes reclaimable cache, including worker file pages.
-    reserve = max(2560 * MIB, total // 5)
+    reserve = max(2048 * MIB, total // 8)
     usable = available - reserve + worker_anon
-    return max(384 * MIB, min(usable, total * 3 // 5)) // STEP * STEP
+    return max(384 * MIB, min(usable, total * 3 // 4)) // STEP * STEP
 
 
 def read_fields(path):
@@ -41,7 +40,8 @@ def run(reset):
     group = Path("/sys/fs/cgroup") / relative.lstrip("/")
     high = group / "memory.high"
     if reset:
-        write_high(high, FALLBACK)
+        total = read_fields(Path("/proc/meminfo"))["MemTotal"] * 1024
+        write_high(high, total // 2)
         return
     while True:
         mem = read_fields(Path("/proc/meminfo"))
