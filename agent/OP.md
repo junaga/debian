@@ -63,6 +63,21 @@ On this host, use `CUA_MICROVM_BASE=squashfs` and include `/usr/sbin` in PATH.
 Keep reusable guest images and installation media under `$WORK/env/`.
 
 Run native GUI apps in a Cua Space to keep the operator’s keyboard and pointer free.
+
+On this host, start desktop containers with Podman and register them as direct
+Cua Spaces. Publish the guest daemon on loopback and register its generated
+token without printing it.
+
+```sh
+SPACE_NAME="my-desktop"
+podman run -d --name "$SPACE_NAME" -p 127.0.0.1::3211/tcp ghcr.io/trycua/linux:24.04
+SPACE_ADDR="$(podman port "$SPACE_NAME" 3211/tcp)"
+# Wait for the guest daemon to create /run/cua/env-token before registering.
+CUA_ENV_TOKEN="$(podman exec "$SPACE_NAME" cat /run/cua/env-token)" \
+  cua spaces add "http://$SPACE_ADDR" --name "$SPACE_NAME"
+cua sb view "direct:$SPACE_ADDR"
+```
+
 Use the ID of a graphical Space from the list to open its viewer.
 
 ```sh
