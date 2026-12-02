@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+    cat <<'HELP'
+Usage: codex-voice-reset %PANE
+
+Start a fresh voice chat in an existing Codex CLI pane in tmux. Run this
+from another shell while the pane has an active call, no running task,
+and an empty composer. Find the pane ID with tmux list-panes -a.
+
+The script ends the call, starts a new chat, and opens voice again. The
+old chat remains in Codex history. Expect a brief interruption in audio.
+HELP
+}
+
+fail() {
+    printf '%s\n' "codex-voice-reset: $*" >&2
+    exit 1
+}
+
+if [[ "${1:-}" == --help || "${1:-}" == -h ]]; then
+    usage
+    exit 0
+fi
+if [[ "$#" != 1 || ! "$1" =~ ^%[0-9]+$ ]]; then
+    usage >&2
+    exit 2
+fi
+pane="$1"
+
+check_pane() {
+    local state
+    state="$(tmux display-message -p -t "$pane" '#{pane_current_command} #{pane_dead} #{pane_in_mode}')"
+    [[ "$state" == 'codex 0 0' ]] || fail "Pane $pane must be running Codex outside copy mode."
+}
+
+send_command() {
+    check_pane
+    tmux send-keys -t "$pane" -l -- "$1"
+    tmux send-keys -t "$pane" Enter
+}
+
+wait_for() {
+    local check="$1" message="$2" deadline="$((SECONDS + 30))"
+    while (( SECONDS < deadline )); do
+        check_pane
+        screen="$(tmux capture-pane -p -J -t "$pane")"
+        if "$check"; then
+            return
+        fi
+        sleep 0.25
+    done
+    fail "$message"
+}
+
+voice_ended='Voice conversation ended: requested'
+voice_stop_count() {
+    awk -v marker="$voice_ended" 'index($0, marker) { count++ } END { print count+0 }'
+}
+
+call_stopped() {
+    local current_stop_count
+    current_stop_count="$(tmux capture-pane -p -J -S - -t "$pane" | voice_stop_count)"
+    (( current_stop_count > previous_stop_count ))
+}
+
+fresh_chat_ready() {
+    [[ "$screen" == *'OpenAI Codex (v'* && "$screen" != *"$voice_ended"* ]]
+}
+
+call_started() {
+    [[ "$screen" == *'Voice conversation started.'* ]]
+}
+
+check_pane
+previous_stop_count="$(tmux capture-pane -p -J -S - -t "$pane" | voice_stop_count)"
+send_command '/voice stop'
+wait_for call_stopped 'Codex did not confirm the call ended. Inspect the pane before retrying.'
+send_command '/clear'
+wait_for fresh_chat_ready 'Codex did not show a fresh chat. Inspect the pane before starting voice.'
+send_command '/voice'
+wait_for call_started 'Codex did not confirm that voice started in the new chat.'
+printf 'Started a fresh Codex voice chat in %s.\n' "$pane"
