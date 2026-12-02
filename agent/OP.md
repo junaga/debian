@@ -98,44 +98,11 @@ System and desktop processes must take priority over Background batches.
 - Keep headroom for responsive system work and desktop use, including free disk space.
   - Reduce the combined BBP allowance as foreground demand grows.
 - On routers you control, prioritize foreground traffic over batches.
-- Run shell batches through `~/.local/bin/codex-worker <command> [args...]` once at
-  the outermost shell. Child processes inherit `codexworkers.slice`. Keep build
-  parallelism at one and run interactive apps and playable games outside the slice.
-- Start with the project's normal build profile. If a compiler slows under memory
-  pressure, check the worker slice before changing optimization, LTO, or codegen
-  settings. Keep build logs and use a detached `tmux` session for long builds.
-
-The host's persistent settings are in `~/.config/systemd/user/codexworkers.slice`.
-The `codex-worker-memory.service` controller runs `~/.local/bin/codex-worker-memory`.
-It adjusts the live soft limit up to 75% of host RAM, budgeting at least 2 GiB
-for the desktop and lowering the allowance as desktop demand grows. The slice
-has a hard RAM ceiling of 85%. Its static soft limit is the fallback when the
-controller stops.
+- Use `systemd-run` for quick batches.
 
 ```ini
 [Slice]
 CPUWeight=10
 IOWeight=10
 MemoryHigh=50%
-MemoryMax=85%
-MemorySwapMax=2G
-TasksMax=384
 ```
-
-Read the live cgroup values while the build runs because the controller writes
-`memory.high` directly. An increasing `high` counter indicates reclaim at the
-soft limit. Check `oom_kill` for out-of-memory terminations and `memory.pressure`
-for time spent stalled.
-
-```bash
-group="$(systemctl --user show codexworkers.slice --property=ControlGroup --value)"
-for field in memory.current memory.high memory.max memory.swap.current memory.swap.max \
-             memory.events memory.pressure; do
-  printf '%s\n' "$field"
-  cat "/sys/fs/cgroup${group}/${field}"
-done
-```
-
-When changing this policy, update the slice unit and controller together.
-Run `systemctl --user daemon-reload` after a unit edit, restart
-`codex-worker-memory.service`, then verify the live thresholds again.
