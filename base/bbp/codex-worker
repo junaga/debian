@@ -1,0 +1,5 @@
+#!/bin/bash
+set -eu
+if [ "$#" -eq 0 ]; then echo "usage: codex-worker command [args...]" >&2; exit 2; fi
+exec systemd-run --user --scope --expand-environment=no --quiet --slice=codexworkers.slice -- \
+  bash -c 'echo 800 > /proc/self/oom_score_adj; exec nice -n 19 ionice -c 3 env CARGO_BUILD_JOBS=1 RAYON_NUM_THREADS=1 CMAKE_BUILD_PARALLEL_LEVEL=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$@"' codex-worker "$@"

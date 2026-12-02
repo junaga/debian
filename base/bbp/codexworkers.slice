@@ -1,0 +1,10 @@
+[Unit]
+Description=BBP background workers
+
+[Slice]
+CPUWeight=10
+IOWeight=10
+MemoryHigh=50%
+MemoryMax=85%
+MemorySwapMax=2G
+TasksMax=384
